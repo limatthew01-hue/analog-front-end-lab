@@ -115,6 +115,8 @@ The main simulation assumes an ideal source, ideal bias, and infinite ADC input 
 
 [Matthew Li's engineering portfolio](https://matthew-li-portfolio.li-matthew01.chatgpt.site)
 
+[Download Matthew Li’s engineering résumé](docs/Matthew_Li_Resume.pdf)
+
 See the [December 2026 verification record](results/reproduction.md) for
 the reproduced results and commands. The source tree now includes the
 [Zybo Z7 digital design suite](projects/zybo-z7/).
