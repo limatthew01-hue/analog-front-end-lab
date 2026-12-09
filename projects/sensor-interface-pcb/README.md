@@ -47,6 +47,8 @@ Recorded KiCad 7.0.11 results:
 
 `results/drc.txt` is the native KiCad report. `results/verification.json` records the independent netlist comparison. **ERC was not run**: the installed KiCad 7 CLI has no ERC command. Run ERC in the schematic editor and review the schematic and footprints before ordering. Zero DRC errors do not prove the circuit works.
 
+On December 8, 2026, KiCad 9.0.2 reported **zero errors, zero unconnected pads and four library-footprint mismatch warnings** for J1, J2, J3 and U1 with the KiCad 9.0.2 footprint libraries. The design uses older embedded footprints. The schematic export, PCB pads and design manifest still matched on **36 pin connections across 10 nets**. See the [KiCad 9 report](results/drc-kicad9.txt).
+
 On a Linux KiCad installation whose Python can import `pcbnew`:
 
 ```sh

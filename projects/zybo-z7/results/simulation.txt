@@ -1,0 +1,8 @@
+VCD info: dumpfile build/zybo.vcd opened for output.
+PASS switch mapping: all 16 inputs
+PASS counter: reset, cadence, wrap, hold, resume, divisor=1
+PASS PWM: all 16 levels, including 0% and 100%
+PASS PWM: frame-boundary update and reset
+PASS top level: synchronized switch, reset, counter, PWM, reserved mode
+ALL CHECKS PASSED
+sim/tb_zybo.v:144: $finish called at 76677000 (1ps)

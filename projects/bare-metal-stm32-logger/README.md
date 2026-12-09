@@ -2,7 +2,7 @@
 
 A register-level C firmware project for **NUCLEO-F401RE**, paired with the [dual-channel sensor interface PCB](../sensor-interface-pcb/). TIM2 starts a two-channel ADC scan at a nominal 100 Hz. DMA moves the results into a circular buffer; the application maintains a 16-sample average and sends binary records over USART2. There is no HAL or RTOS.
 
-**The firmware cross-builds for Cortex-M4 and its portable application has been tested on a Linux host. It has not been flashed or validated on a physical Nucleo.** Register setup, interrupt behavior, USB serial and analog accuracy still need bench testing.
+**The firmware cross-builds for Cortex-M4, passes native host tests, and exchanges UART frames in a Renode STM32F4 virtual machine.** Physical Nucleo and analog acquisition tests are pending.
 
 ![Synthetic input replay through the actual portable C application](results/replay.svg)
 
@@ -49,6 +49,17 @@ Recorded verification:
 The C tests exercise queue capacity and counter wrap, parser corruption/resynchronization, partial-frame timeout across tick rollover, average warm-up/sliding, stale readings, command boundaries and saturated error counts. These tests exercise software behavior; they do not emulate ADC, DMA or USART hardware.
 
 The replay drives the **same `src/logger.c` used by the target firmware** with synthetic ADC codes from a divider / ideal-buffer / RC model. It includes a voltage step, a slow sine and small seeded code noise. Its CSV, HEX and SVG outputs are in `results/`. Neither the plot nor the test results are hardware measurements.
+
+## Virtual STM32 UART check
+
+```sh
+make all
+python3 scripts/verify_virtual_uart.py
+```
+
+Renode 1.17.1 ran the unmodified Cortex-M4 ELF and captured **14 CRC-valid USART2 frames**: nine telemetry frames and five command responses. The firmware accepted a new reference voltage and a 40 ms report interval, rejected an out-of-range reference and an unknown command, and ignored a deliberately corrupted frame. The check asserts the decoded fields and keeps the original bytes in [`results/virtual-uart.json`](results/virtual-uart.json).
+
+The [virtual platform](sim/stm32f401-uart.repl) uses Renode’s STM32F4 model with F401RE flash and SRAM sizes and 16 MHz clock settings. The ADC register stub does not generate conversions, so the firmware emits stale/empty telemetry. The test covers startup, SysTick scheduling, USART2 interrupts and the serial protocol. ADC triggering, DMA acquisition, electrical UART timing, and operation on a physical board still need separate verification.
 
 ## Hardware wiring and programming
 

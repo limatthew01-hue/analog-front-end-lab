@@ -1,0 +1,20 @@
+using "platforms/cpus/stm32f4.repl"
+
+sram:
+    size: 0x18000
+
+flash:
+    size: 0x80000
+
+nvic:
+    systickFrequency: 16000000
+
+timer2:
+    frequency: 16000000
+
+usart2:
+    frequency: 16000000
+
+// Register storage for initialization. There is no ADC conversion or trigger model.
+adcRegisters: Memory.MappedMemory @ sysbus 0x40012000
+    size: 0x400

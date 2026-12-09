@@ -114,3 +114,7 @@ The main simulation assumes an ideal source, ideal bias, and infinite ADC input 
 - [ngspice documentation](https://ngspice.sourceforge.io/docs.html): AC and transient simulation and control commands.
 
 [Matthew Li's engineering portfolio](https://matthew-li-portfolio.li-matthew01.chatgpt.site)
+
+See the [December 2026 verification record](results/reproduction.md) for
+the reproduced results and commands. The source tree now includes the
+[Zybo Z7 digital design suite](projects/zybo-z7/).
