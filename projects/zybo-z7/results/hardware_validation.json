@@ -2,12 +2,12 @@
   "project": "zybo-z7",
   "device": "xc7z020clg400-1",
   "toolchain": "openXC7 (yosys + nextpnr-xilinx + prjxray) + openFPGALoader + OpenOCD",
-  "timestamp_utc": "2026-12-26T03:36:10.498205+00:00",
+  "timestamp_utc": "2026-12-26T04:17:36.171831+00:00",
   "all_passed": true,
   "summary": {
     "passed": 16,
     "total": 16,
-    "measured_sysclk_mhz": 125.2024,
+    "measured_sysclk_mhz": 125.1196,
     "bist_crc32": "0xF1CB7A6F"
   },
   "checks": [
@@ -36,7 +36,7 @@
       "name": "sysclk_frequency_mhz",
       "passed": true,
       "expected": "125.0 +/- 1.5",
-      "actual": 125.202,
+      "actual": 125.12,
       "unit": "MHz"
     },
     {
@@ -129,112 +129,112 @@
       "level": 0,
       "expected_high_cycles": 0,
       "measured_high_cycles": 0,
-      "pwm_frames": 3430,
+      "pwm_frames": 3808,
       "pass": true
     },
     {
       "level": 1,
       "expected_high_cycles": 16,
       "measured_high_cycles": 16,
-      "pwm_frames": 7098,
+      "pwm_frames": 6956,
       "pass": true
     },
     {
       "level": 2,
       "expected_high_cycles": 32,
       "measured_high_cycles": 32,
-      "pwm_frames": 10648,
+      "pwm_frames": 10981,
       "pass": true
     },
     {
       "level": 3,
       "expected_high_cycles": 48,
       "measured_high_cycles": 48,
-      "pwm_frames": 14189,
+      "pwm_frames": 17406,
       "pass": true
     },
     {
       "level": 4,
       "expected_high_cycles": 64,
       "measured_high_cycles": 64,
-      "pwm_frames": 17801,
+      "pwm_frames": 21180,
       "pass": true
     },
     {
       "level": 5,
       "expected_high_cycles": 80,
       "measured_high_cycles": 80,
-      "pwm_frames": 21302,
+      "pwm_frames": 24791,
       "pass": true
     },
     {
       "level": 6,
       "expected_high_cycles": 96,
       "measured_high_cycles": 96,
-      "pwm_frames": 24859,
+      "pwm_frames": 28310,
       "pass": true
     },
     {
       "level": 7,
       "expected_high_cycles": 112,
       "measured_high_cycles": 112,
-      "pwm_frames": 28410,
+      "pwm_frames": 31664,
       "pass": true
     },
     {
       "level": 8,
       "expected_high_cycles": 128,
       "measured_high_cycles": 128,
-      "pwm_frames": 31955,
+      "pwm_frames": 35619,
       "pass": true
     },
     {
       "level": 9,
       "expected_high_cycles": 144,
       "measured_high_cycles": 144,
-      "pwm_frames": 35503,
+      "pwm_frames": 39376,
       "pass": true
     },
     {
       "level": 10,
       "expected_high_cycles": 160,
       "measured_high_cycles": 160,
-      "pwm_frames": 39034,
+      "pwm_frames": 43267,
       "pass": true
     },
     {
       "level": 11,
       "expected_high_cycles": 176,
       "measured_high_cycles": 176,
-      "pwm_frames": 42581,
+      "pwm_frames": 47300,
       "pass": true
     },
     {
       "level": 12,
       "expected_high_cycles": 192,
       "measured_high_cycles": 192,
-      "pwm_frames": 46170,
+      "pwm_frames": 51024,
       "pass": true
     },
     {
       "level": 13,
       "expected_high_cycles": 208,
       "measured_high_cycles": 208,
-      "pwm_frames": 49783,
+      "pwm_frames": 55180,
       "pass": true
     },
     {
       "level": 14,
       "expected_high_cycles": 224,
       "measured_high_cycles": 224,
-      "pwm_frames": 53375,
+      "pwm_frames": 59164,
       "pass": true
     },
     {
       "level": 15,
       "expected_high_cycles": 256,
       "measured_high_cycles": 256,
-      "pwm_frames": 56854,
+      "pwm_frames": 62378,
       "pass": true
     }
   ]
