@@ -45,13 +45,14 @@ def main():
         for enabled,target,measured in inputs:
             out.write(f"{enabled} {target} {measured} {model.update(target,measured,enabled)}\n")
     rtl = sorted(str(path) for path in Path("rtl").glob("*.v"))
-    run(compiler+["-g2012","-Wall","-s","motor_top","-o","build/motor_top.vvp"]+rtl)
-    for bench in ("pwm","quadrature","pi","core","serial","top","closed_loop"):
+    sim_bscan = ["sim/sim_bscane2.v"]
+    run(compiler+["-g2012","-Wall","-s","motor_top","-s","tb_jtag_drv","-o","build/motor_top.vvp"]+rtl+sim_bscan)
+    for bench in ("pwm","quadrature","pi","core","serial","top","closed_loop","hil_jtag"):
         path=f"build/tb_{bench}.vvp"
-        run(compiler+["-g2012","-Wall","-s",f"tb_{bench}","-o",path,f"sim/tb_{bench}.v"]+rtl)
+        run(compiler+["-g2012","-Wall","-s",f"tb_{bench}","-s","tb_jtag_drv","-o",path,f"sim/tb_{bench}.v"]+rtl+sim_bscan)
         run([runtime,path])
-    run(compiler+["-g2012","-Wall","-s","tb_pwm","-Ptb_pwm.PERIOD=6250",
-                  "-o","build/tb_pwm_production.vvp","sim/tb_pwm.v"]+rtl)
+    run(compiler+["-g2012","-Wall","-s","tb_pwm","-s","tb_jtag_drv","-Ptb_pwm.PERIOD=6250",
+                  "-o","build/tb_pwm_production.vvp","sim/tb_pwm.v"]+rtl+sim_bscan)
     run([runtime,"build/tb_pwm_production.vvp"])
     Path("results/verification.txt").write_text("\n".join(log),encoding="utf-8")
 

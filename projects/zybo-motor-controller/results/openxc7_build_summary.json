@@ -1,0 +1,245 @@
+{
+  "toolchain": "openXC7 (yosys + nextpnr-xilinx/himbaechel + prjxray)",
+  "part": "xc7z020clg400-1",
+  "top": "motor_top",
+  "xdc": "/Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/repos/analog-front-end-lab/projects/zybo-motor-controller/constraints/zybo-z7-openxc7.xdc",
+  "bitstream": "/Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/repos/analog-front-end-lab/projects/zybo-motor-controller/build/openxc7/motor_top.bit",
+  "bitstream_bytes": 4045809,
+  "bitstream_sha256": "7797a6a71577303d51f4b098e1e9f1faabf4106814203f7831b63196eec990e4",
+  "elapsed_s": {
+    "yosys": 50.37,
+    "nextpnr": 53.58,
+    "fasm2frames": 24.31,
+    "xc7frames2bit": 0.24
+  },
+  "metrics": {
+    "utilization": {
+      "BSCAN": {
+        "available": 4,
+        "used": 1
+      },
+      "BUFG": {
+        "available": 32,
+        "used": 0
+      },
+      "BUFGCTRL": {
+        "available": 32,
+        "used": 2
+      },
+      "BUFHCE": {
+        "available": 72,
+        "used": 0
+      },
+      "BUFIO": {
+        "available": 16,
+        "used": 0
+      },
+      "CARRY4": {
+        "available": 13300,
+        "used": 309
+      },
+      "DCIRESET": {
+        "available": 1,
+        "used": 0
+      },
+      "DNA_PORT": {
+        "available": 1,
+        "used": 0
+      },
+      "DSP48E1": {
+        "available": 220,
+        "used": 12
+      },
+      "EFUSE_USR": {
+        "available": 1,
+        "used": 0
+      },
+      "FIFO18E1": {
+        "available": 140,
+        "used": 0
+      },
+      "FRAME_ECC": {
+        "available": 1,
+        "used": 0
+      },
+      "HARD0": {
+        "available": 992,
+        "used": 0
+      },
+      "ICAP": {
+        "available": 2,
+        "used": 0
+      },
+      "IDELAYCTRL": {
+        "available": 4,
+        "used": 0
+      },
+      "IDELAYE2": {
+        "available": 200,
+        "used": 0
+      },
+      "ILOGICE2_IFF": {
+        "available": 125,
+        "used": 0
+      },
+      "ILOGICE3_IFF": {
+        "available": 125,
+        "used": 0
+      },
+      "ILOGICE3_ZHOLD_DELAY": {
+        "available": 125,
+        "used": 0
+      },
+      "INVERTER": {
+        "available": 61,
+        "used": 0
+      },
+      "IOB33M_INBUF_EN": {
+        "available": 60,
+        "used": 0
+      },
+      "IOB33M_OUTBUF": {
+        "available": 60,
+        "used": 0
+      },
+      "IOB33M_TERM_OVERRIDE": {
+        "available": 60,
+        "used": 0
+      },
+      "IOB33S_INBUF_EN": {
+        "available": 61,
+        "used": 0
+      },
+      "IOB33S_OUTBUF": {
+        "available": 61,
+        "used": 0
+      },
+      "IOB33S_TERM_OVERRIDE": {
+        "available": 61,
+        "used": 0
+      },
+      "IOB33_INBUF_EN": {
+        "available": 125,
+        "used": 7
+      },
+      "IOB33_OUTBUF": {
+        "available": 125,
+        "used": 7
+      },
+      "IOB33_TERM_OVERRIDE": {
+        "available": 125,
+        "used": 0
+      },
+      "ISERDESE2": {
+        "available": 125,
+        "used": 0
+      },
+      "MMCME2_ADV": {
+        "available": 4,
+        "used": 0
+      },
+      "OLOGICE2_MISR": {
+        "available": 125,
+        "used": 0
+      },
+      "OLOGICE2_OUTFF": {
+        "available": 125,
+        "used": 0
+      },
+      "OLOGICE2_TFF": {
+        "available": 125,
+        "used": 0
+      },
+      "OLOGICE3_MISR": {
+        "available": 125,
+        "used": 0
+      },
+      "OLOGICE3_OUTFF": {
+        "available": 125,
+        "used": 0
+      },
+      "OLOGICE3_TFF": {
+        "available": 125,
+        "used": 0
+      },
+      "OSERDESE2": {
+        "available": 125,
+        "used": 0
+      },
+      "PAD": {
+        "available": 125,
+        "used": 14
+      },
+      "PLLE2_ADV": {
+        "available": 4,
+        "used": 0
+      },
+      "PS7": {
+        "available": 1,
+        "used": 0
+      },
+      "PULL_OR_KEEP1": {
+        "available": 246,
+        "used": 0
+      },
+      "RAMB18E1": {
+        "available": 280,
+        "used": 0
+      },
+      "RAMB36E1": {
+        "available": 140,
+        "used": 0
+      },
+      "RAMBFIFO36E1": {
+        "available": 140,
+        "used": 0
+      },
+      "SELMUX2_1": {
+        "available": 40400,
+        "used": 0
+      },
+      "SLICE_FFX": {
+        "available": 106400,
+        "used": 1891
+      },
+      "SLICE_LUTX": {
+        "available": 53200,
+        "used": 2345
+      },
+      "STARTUP": {
+        "available": 1,
+        "used": 0
+      },
+      "USR_ACCESS": {
+        "available": 1,
+        "used": 0
+      }
+    },
+    "fmax": {
+      "core.clk": {
+        "achieved": 127.16175079345703,
+        "constraint": 125
+      },
+      "u_jtag.bscan_tck": {
+        "achieved": 561.7977905273438,
+        "constraint": 10
+      }
+    },
+    "clocks_log": {
+      "u_jtag.bscan_tck": {
+        "achieved_mhz": 561.8,
+        "status": "PASS",
+        "target_mhz": 10.0
+      },
+      "core.clk": {
+        "achieved_mhz": 127.16,
+        "status": "PASS",
+        "target_mhz": 125.0
+      }
+    },
+    "warning_count": 0,
+    "warnings": [],
+    "error_count": 0,
+    "errors": []
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "project": "zybo-motor-controller",
+  "device": "xc7z020clg400-1",
+  "toolchain": "openXC7 (yosys + nextpnr-xilinx + prjxray) + openFPGALoader + OpenOCD",
+  "timestamp_utc": "2026-12-26T03:36:17.914382+00:00",
+  "all_passed": true,
+  "summary": {
+    "passed": 11,
+    "total": 11,
+    "measured_sysclk_mhz": 125.2039,
+    "noload_rpm_x10": 2919.0,
+    "noload_duty_permille": 410.4,
+    "load_90rpm_rpm_x10": 2950.2,
+    "load_90rpm_duty_permille": 472.0,
+    "uart_good_packets": 45,
+    "uart_bad_crc_packets": 0,
+    "note": "Closed-loop response measured on physical FPGA fabric using on-chip HIL plant + real UART/PI/PWM/quadrature RTL; no external Pololu motor/DRV8833 attached."
+  },
+  "checks": [
+    {
+      "name": "fw_id",
+      "passed": true,
+      "expected": "0x5A4D5452",
+      "actual": "0x5A4D5452",
+      "unit": ""
+    },
+    {
+      "name": "fw_version",
+      "passed": true,
+      "expected": "0x00010000",
+      "actual": "0x00010000",
+      "unit": ""
+    },
+    {
+      "name": "sysclk_frequency_mhz",
+      "passed": true,
+      "expected": "125.0 +/- 1.5",
+      "actual": 125.204,
+      "unit": "MHz"
+    },
+    {
+      "name": "hil_track_300rpm",
+      "passed": true,
+      "expected": "3000 +/- 100 (rpm_x10)",
+      "actual": 2919.0,
+      "unit": ""
+    },
+    {
+      "name": "hil_load_rejection_90rpm",
+      "passed": true,
+      "expected": "rpm~3000 & duty raised",
+      "actual": "rpm_x10=2950.2,duty 410.4->472.0",
+      "unit": ""
+    },
+    {
+      "name": "pwm_monitor_matches_duty",
+      "passed": true,
+      "expected": "2956 +/- 15",
+      "actual": 2956,
+      "unit": "cycles/6250"
+    },
+    {
+      "name": "uart_telemetry_packets",
+      "passed": true,
+      "expected": "good_delta>=20,bad=0,crc_ok=True,target=300",
+      "actual": "good_delta=45,bad=0,crc_ok=True,target=300,rpm_x10=2948",
+      "unit": ""
+    },
+    {
+      "name": "fault_driver_latches_and_coasts",
+      "passed": true,
+      "expected": "mask=0x01,duty=0,latched,cleared=0",
+      "actual": "faults=0x01,duty=0,latched=0x01,cleared=0x00",
+      "unit": ""
+    },
+    {
+      "name": "fault_encoder_illegal_transition",
+      "passed": true,
+      "expected": "mask=0x08,duty=0,latched,cleared=0",
+      "actual": "faults=0x08,duty=0,latched=0x08,cleared=0x00",
+      "unit": ""
+    },
+    {
+      "name": "fault_stall_timeout",
+      "passed": true,
+      "expected": "mask=0x04,duty=0,latched,cleared=0",
+      "actual": "faults=0x04,duty=0,latched=0x04,cleared=0x00",
+      "unit": ""
+    },
+    {
+      "name": "safe_stop_on_exit",
+      "passed": true,
+      "expected": "duty=0",
+      "actual": "duty=0",
+      "unit": ""
+    }
+  ]
+}

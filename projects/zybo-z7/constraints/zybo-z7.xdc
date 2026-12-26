@@ -19,3 +19,7 @@ set_property -dict {PACKAGE_PIN D18 IOSTANDARD LVCMOS33} [get_ports {led[3]}]
 # Board switches/buttons are asynchronous. Exclude only their path to stage 1.
 # Stage 1 -> stage 2 remains timed by sysclk. ASYNC_REG is set in the RTL.
 set_false_path -from [get_ports {sw[*] btn[*]}] -to [get_pins -hier -filter {NAME =~ *sw_meta_reg*/D || NAME =~ *btn_meta_reg*/D}]
+
+# Constrain BSCANE2 JTAG TCK asynchronously relative to 125 MHz sysclk.
+create_clock -name jtag_tck -period 100.000 [get_nets u_jtag/bscan_tck]
+set_clock_groups -asynchronous -group [get_clocks sysclk] -group [get_clocks jtag_tck]

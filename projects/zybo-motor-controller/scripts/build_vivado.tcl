@@ -14,14 +14,18 @@ place_design
 phys_opt_design
 route_design
 report_utilization -file build/utilization.rpt
-report_timing_summary -report_unconstrained -file build/timing.rpt
+report_timing_summary -delay_type min_max -report_unconstrained -file build/timing.rpt
+report_power -file build/power.rpt
 report_drc -file build/drc.rpt
 report_cdc -file build/cdc.rpt
+report_route_status -file build/routing.rpt
 set critical [get_drc_violations -quiet -filter {SEVERITY == Error}]
 if {[llength $critical] > 0} {error "DRC errors: review build/drc.rpt"}
-set paths [get_timing_paths -delay_type max -max_paths 1]
-if {[llength $paths] == 0} {error "No timed paths: inspect constraints"}
-if {[get_property SLACK $paths] < 0} {error "125 MHz timing not met: inspect build/timing.rpt"}
+foreach delay {max min} {
+    set paths [get_timing_paths -delay_type $delay -max_paths 1]
+    if {[llength $paths] == 0} {error "No $delay timed paths: inspect constraints"}
+    if {[get_property SLACK $paths] < 0} {error "125 MHz $delay timing not met: inspect build/timing.rpt"}
+}
 write_checkpoint -force build/motor_top_routed.dcp
 write_bitstream -force build/motor_top.bit
-puts "Built build/motor_top.bit. Inspect CDC, DRC, and timing reports before use."
+puts "Built build/motor_top.bit. Inspect CDC, DRC, power, and timing reports before use."

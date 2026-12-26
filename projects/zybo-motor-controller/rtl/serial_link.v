@@ -6,7 +6,9 @@ module serial_link #(
     parameter integer TELEMETRY_HZ = 20
 )(input wire clk, reset, rx,
   output wire tx,
-  output reg cmd_valid = 0, cmd_enable = 0, cmd_clear = 0,
+  output reg cmd_valid = 0,
+  output reg cmd_enable = 0,
+  output reg cmd_clear = 0,
   output reg [15:0] cmd_target = 0,
   input wire signed [15:0] rpm_x10,
   input wire [15:0] target_rpm,
@@ -57,38 +59,43 @@ module serial_link #(
     end
 
     reg [31:0] telemetry_count = 0;
-    reg [7:0] packet [0:11];
-    reg [7:0] packet_seq = 0, checksum;
+    reg [7:0] packet [0:10];
+    reg [7:0] packet_seq = 0, tx_crc = 0;
     reg [3:0] tx_index = 0;
     reg [1:0] tx_state = 0;
     reg sending = 0, tx_start = 0;
     reg [7:0] tx_data = 0;
     wire tx_busy;
-    integer j;
     uart_tx #(.CLKS_PER_BIT(CLK_HZ/BAUD)) transmitter (
         .clk(clk),.reset(reset),.start(tx_start),.data(tx_data),.tx(tx),.busy(tx_busy));
     always @(posedge clk) begin
         tx_start <= 0;
         if (reset) begin
-            telemetry_count <= 0; sending <= 0; tx_state <= 0; packet_seq <= 0; tx_index <= 0;
+            telemetry_count <= 0; sending <= 0; tx_state <= 0; packet_seq <= 0; tx_index <= 0; tx_crc <= 0;
         end else begin
             if (telemetry_count == CLK_HZ/TELEMETRY_HZ-1) begin
                 telemetry_count <= 0;
                 if (!sending) begin
-                    packet[0] = 8'h5a; packet[1] = packet_seq;
-                    packet[2] = rpm_x10[7:0]; packet[3] = rpm_x10[15:8];
-                    packet[4] = target_rpm[7:0]; packet[5] = target_rpm[15:8];
-                    packet[6] = duty[7:0]; packet[7] = {6'b0,duty[9:8]};
-                    packet[8] = status; packet[9] = faults; packet[10] = invalid_count;
-                    checksum = 0;
-                    for (j=0;j<11;j=j+1) checksum = crc_byte(checksum,packet[j]);
-                    packet[11] = checksum;
+                    packet[0] <= 8'h5a; packet[1] <= packet_seq;
+                    packet[2] <= rpm_x10[7:0]; packet[3] <= rpm_x10[15:8];
+                    packet[4] <= target_rpm[7:0]; packet[5] <= target_rpm[15:8];
+                    packet[6] <= duty[7:0]; packet[7] <= {6'b0,duty[9:8]};
+                    packet[8] <= status; packet[9] <= faults; packet[10] <= invalid_count;
+                    tx_crc <= 0;
                     packet_seq <= packet_seq+1; sending <= 1; tx_index <= 0; tx_state <= 0;
                 end
             end else telemetry_count <= telemetry_count+1;
             if (sending) case (tx_state)
-                0: if (!tx_busy) begin tx_data <= packet[tx_index]; tx_start <= 1; tx_state <= 1; end
-                1: if (tx_busy) tx_state <= 2;
+                0: if (!tx_busy) begin
+                    if (tx_index < 11) tx_data <= packet[tx_index];
+                    else tx_data <= tx_crc;
+                    tx_start <= 1;
+                    tx_state <= 1;
+                end
+                1: if (tx_busy) begin
+                    if (tx_index < 11) tx_crc <= crc_byte(tx_crc, tx_data);
+                    tx_state <= 2;
+                end
                 2: if (!tx_busy) begin
                     if (tx_index == 11) sending <= 0;
                     else begin tx_index <= tx_index+1; tx_state <= 0; end

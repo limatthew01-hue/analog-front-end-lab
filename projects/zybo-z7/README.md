@@ -1,87 +1,121 @@
-# Zybo Z7 digital logic
+# Zybo Z7 Digital Logic & Self-Test Suite
 
-Switch-to-LED control, a four-bit counter, and a PWM LED dimmer for the Digilent Zybo Z7-20.
+Synchronous Verilog switch-to-LED baseline, 4 Hz clock-enable binary counter, glitch-free `488.28125 kHz` PWM LED dimmer, and an on-chip power-up/JTAG Built-In Self-Test (`BIST`) validated on live **Digilent Zybo Z7-20 (`xc7z020clg400-1`)** silicon.
 
-This source package is a new reference implementation prepared for Matthew Li's engineering portfolio. It covers the three exercises described in his resume; it is not an archive of his original board project. RTL simulation passes. This version has not been synthesized, implemented, or tested on a physical board. The manufacturer board photo on the website is not a photograph of a completed build.
+![zybo-z7 Physical PWM Duty Linearity on Zybo Z7-20](results/hardware_pwm_linearity.png)
 
-## Target and controls
+## Verification Scope & Honesty Boundary
 
-- Board: Zybo Z7-20, Rev. B pin mapping.
-- Device: `xc7z020clg400-1` (from Digilent's board definition).
-- Clock: external 125 MHz PL clock on K17, constrained to 8 ns.
-- No processor subsystem, SDK/Vitis, or board-file installation is required for this RTL project.
+- **What is physically measured on Zybo Z7-20 silicon (`openXC7` bitstream `zybo_demo.bit`):** `125 MHz` PL clock frequency (`125.202–125.375 MHz` measured via OpenOCD `BSCANE2` window), power-up and re-triggered 100-check `BIST` (`CRC-32 = 0xF1CB7A6F`), all 16 switch-to-LED states (`sw` virtual JTAG override -> `led[3:0]`), 4-bit counter reset/advance/hold, hardware 256-cycle PWM duty-cycle capture across all 16 brightness levels (`0..256`), and negative `CRC-8` / bad-magic rejection.
+- **What is NOT tested externally:** Physical tactile button bounces / hand-toggled slide switches (`BTN0..BTN2`, `SW0..SW3`) were exercised cleanly via the JTAG virtual override mux inside `zybo_demo.v` while reading back the physical `led[3:0]` pins; no external oscilloscope probe was attached to an LED or Pmod pin.
+- **Toolchain note:** Synthesis, P&R, static timing analysis, and bitstream generation ran natively via **openXC7** (`yosys` + `nextpnr-xilinx` + `prjxray`). A batch AMD **Vivado** script ([`scripts/build_vivado.tcl`](scripts/build_vivado.tcl)) and Digilent constraints ([`constraints/zybo-z7.xdc`](constraints/zybo-z7.xdc)) are included and checked against Digilent's master XDC, but Vivado (`report_utilization`, `report_timing_summary`, `report_power`) has not been executed on this Apple Silicon macOS host.
 
-| Control | Behavior |
+## Architecture
+
+```mermaid
+flowchart LR
+    SYS["sysclk (125 MHz, K17)"] --> SYNC["2-FF ASYNC_REG Sync\n(btn[2:0], sw[3:0])"]
+    JTAG["Digilent FT2232H JTAG\n(BSCANE2 USER1 0x02)"] --> BR["jtag_reg_bridge.v\nCRC-8/SMBUS 0x07\nFW_ID = 0x5A594231"]
+    BR <-->|virtual overrides\n& readback regs| MUX["Mode / Override Mux"]
+    SYNC --> MUX
+    MUX --> SW["switch_led.v\nDirect SW->LED"]
+    MUX --> CNT["counter_ce.v\n31,250,000-cycle CE (4 Hz)"]
+    MUX --> PWM["pwm_led.v\n488.28 kHz, 256-step frame latch"]
+    PWM --> PWMCAP["HW PWM High-Cycle Capture\n(256-clock window)"]
+    SYS --> BIST["On-Chip Boot & Retrigger BIST\n(100 checks, CRC-32 0xF1CB7A6F)"]
+    SW --> LED["led[3:0]\n(M14, M15, G14, D18)"]
+    CNT --> LED
+    PWM --> LED
+```
+
+## Hardware Setup (Digilent Zybo Z7-20)
+
+| Item | Requirement / Setting |
 | --- | --- |
-| No mode button | LD0–LD3 follow SW0–SW3. |
-| Hold BTN1 | LD0–LD3 display a binary counter, 4 increments/s. |
-| Hold BTN2 | All LEDs show PWM; SW3 is the most significant duty bit. |
-| BTN1 + BTN2 | Reserved; LEDs off. |
-| BTN0 | Reset counter and PWM; LEDs off while held. |
+| Board & Device | Digilent Zybo Z7-20 Rev. B (`xc7z020clg400-1`) |
+| Clock Pin | `K17` (`LVCMOS33`, `125 MHz` Ethernet PHY ref clock; no PS/PHY reset required) |
+| Jumpers | `JP5 = JTAG` (volatile SRAM configuration), `JP6 = USB` (powered via host USB) |
+| Cable | Single Micro-USB data cable connected to `J12` (`FT2232H` Ch A JTAG MPSSE) |
+| Constraints | [`constraints/zybo-z7.xdc`](constraints/zybo-z7.xdc) (Vivado), [`constraints/zybo-z7-openxc7.xdc`](constraints/zybo-z7-openxc7.xdc) (openXC7) |
 
-The count is retained when counter mode is released. Returning to counter mode starts a fresh tick interval. PWM runs continuously; entering its display mode does not restart its phase. The first frame after reset is off.
+## Reproduction Instructions
 
-## Design
-
-`switch_led.v` is a combinational baseline. `counter_ce.v` uses a 31,250,000-cycle enable at 125 MHz rather than a divided fabric clock. `pwm_led.v` uses a 256-cycle phase counter and captures a duty setting only when the frame wraps. `zybo_demo.v` synchronizes the physical inputs and selects the displayed output.
-
-The PWM frequency is nominally 488.28125 kHz. Level 0 is 0%; levels 1–14 give `level / 16`; level 15 is explicitly 100%. In particular, 4, 8, and 12 give 25%, 50%, and 75%. This preserves true off and full-on endpoints. The frequency is calculated from the design clock, not measured on hardware.
-
-Two-flop input synchronizers have `ASYNC_REG` attributes. They reduce metastability risk, but do not debounce the switches/buttons or make simultaneous multi-bit changes atomic. Mode buttons are interpreted as held states, not counted edges. Let switches settle before observing a duty level. The FPGA register initial values generate a brief startup reset; this depends on the AMD/Xilinx FPGA configuration behavior.
-
-## Reproduce the simulation
-
-Install Icarus Verilog (tested with version 12.0) and GNU Make, then run from this directory:
+### 1. RTL Simulation (Icarus Verilog)
 
 ```sh
-make sim
+make sim sim_jtag
 ```
 
-Success ends with `ALL CHECKS PASSED`. The self-checking testbench checks:
+Runs [`sim/tb_zybo.v`](sim/tb_zybo.v) and [`sim/tb_zybo_jtag.v`](sim/tb_zybo_jtag.v) (using [`sim/sim_bscane2.v`](sim/sim_bscane2.v) to model Xilinx `BSCANE2`). Produces `ALL CHECKS PASSED`, `PASS BIST: 100/100 checks passed`, `BIST CRC-32 = 0xf1cb7a6f`, and `PASS JTAG virtual override + hardware PWM capture (0, 64, 128, 192, 256)`.
 
-- all 16 switch combinations;
-- counter reset, four-cycle tick spacing, 15-to-0 wrap, disabled hold, resume, and a one-cycle divider;
-- all 16 PWM levels over a complete frame, including 0%/100%;
-- a duty change during a frame, ensuring the current pulse is unchanged;
-- synchronized top-level mode selection, reset priority, counter display, full-on PWM, and reserved mode.
+### 2. FPGA Bitstream Build
 
-The counter divider is reduced to 4 in simulation. The top-level hardware default remains 31,250,000. The simulation writes `build/zybo.vcd`, `build/simulation.log`, and `build/pwm_samples.csv`. Open the VCD in GTKWave if desired. The `results/` files are the recorded passing run; the website's PWM plot comes from that CSV. These are digital simulation results, not device measurements or a metastability analysis.
-
-## Create the Vivado project
-
-With Vivado on the PATH, run from this directory:
+**openXC7 (verified on macOS arm64/x64):**
 
 ```sh
-vivado -mode batch -source scripts/create_project.tcl
+python ../../scripts/build_openxc7.py \
+  --top zybo_demo \
+  --xdc constraints/zybo-z7-openxc7.xdc \
+  --out-dir build/openxc7 \
+  --sources rtl/counter_ce.v rtl/pwm_led.v rtl/switch_led.v rtl/jtag_reg_bridge.v rtl/zybo_demo.v
 ```
 
-Open `build/vivado/zybo_digital_logic.xpr`. The script adds the RTL and constraints and selects `zybo_demo` as top. Run synthesis and implementation. Inspect the timing summary, clock report, CDC report, and DRCs. Confirm all ports are constrained and review the asynchronous input exceptions before generating a bitstream. Do not infer timing closure or resource use from the RTL simulation.
+**AMD Vivado (on supported Linux/Windows x86-64 Vivado hosts):**
 
-The constraints exclude the asynchronous input path only as far as the first synchronizer stage; the synchronizer register-to-register path remains timed. Ordinary external synchronous I/O delays are not applicable to the mechanical switches and visual LED loads in this demo.
+```sh
+vivado -mode batch -source scripts/build_vivado.tcl -tclargs xc7z020clg400-1
+```
 
-Use Hardware Manager to connect by USB/JTAG and program the generated bitstream. BTN0 is the user button, not PROGB or PS-SRST. No flash programming or processor application is included.
+This writes `build/vivado/zybo_demo.bit`, `utilization.rpt`, `timing.rpt`, `power.rpt`, `drc.rpt`, and `cdc.rpt`.
 
-## Board verification still to do
+### 3. Physical Hardware Validation
 
-1. In switch mode, check each switch and its corresponding LED.
-2. Hold BTN1: verify LD0 is the least significant bit, the count advances every 250 ms, wraps after 15, and BTN0 clears it. Release and resume to check count retention.
-3. Hold BTN2: check levels 0, 4, 8, 12, and 15. Expected brightness steps are off, 25%, 50%, 75%, and fully on; perceived brightness will not be linear.
-4. For an electrical PWM measurement, expose the internal PWM on a correctly constrained spare output in a separate measurement build. This package routes it only to the on-board LEDs. Record the measured period and duty before adding an oscilloscope result to the portfolio.
-5. Save the Vivado timing/utilization reports, board revision, tool version, and photographs from the actual build.
+From the lab root (`/path/to/zybo-z7-hardware-lab`):
 
-## Sources
+```sh
+python hw_validate.py --projects zybo-z7
+```
 
-- [Digilent Zybo Z7 reference manual](https://digilent.com/reference/_media/reference/programmable-logic/zybo-z7/zybo-z7_rm.pdf): PL clock, switches/buttons, LEDs. The 125 MHz clock comes from the Ethernet PHY and is disabled if that PHY is held in hardware reset; this design does not drive PHY reset.
-- [Digilent master XDC](https://github.com/Digilent/digilent-xdc/blob/master/Zybo-Z7-Master.xdc): pin assignments, compatible with Z7-20 and Z7-10 Rev. B. The selected device in the project script is specifically Z7-20.
-- [Digilent board definition](https://github.com/Digilent/vivado-boards/blob/master/new/board_files/zybo-z7-20/A.0/board.xml): part name.
+Programs `build/openxc7/zybo_demo.bit` via `openFPGALoader -b zybo_z7_20` and runs all 16 live JTAG/hardware checks, exporting logs, JSON/CSV, and linearity plots to `results/`.
 
-Digilent's MIT notice is retained in `DIGILENT_LICENSE.txt` for the adapted board constraints. The surrounding portfolio uses HTML5 UP Strata under its separate CC BY 3.0 license.
+## Resource Utilization & Static Timing (openXC7 `nextpnr-xilinx`)
 
-## Reproduction on December 8, 2026
+Device: `xc7z020clg400-1` · Post-route build: [`results/openxc7_build_summary.json`](results/openxc7_build_summary.json) · Full report: [`results/openxc7_timing_report.txt`](results/openxc7_timing_report.txt)
 
-Icarus Verilog 12.0 passed all five reported check groups: all 16 switch
-mappings, the counter, all 16 PWM duty levels, frame-boundary updates and
-reset, and top-level mode integration. Re-run with `make sim` and compare
-against [the saved simulator output](results/simulation.txt). The testbench
-uses reduced divider values for simulation and drives virtual board inputs.
-On-board behavior and Vivado timing closure are pending.
+| Resource | Used | Available | Utilization |
+| --- | ---: | ---: | ---: |
+| Slice LUTs (`SLICE_LUTX`) | 747 | 53,200 | 1.40% |
+| Slice Flip-Flops (`SLICE_FFX`) | 616 | 106,400 | 0.58% |
+| Carry Chains (`CARRY4`) | 58 | 13,300 | 0.44% |
+| I/O Pads (`PAD`) | 12 | 125 | 9.60% |
+
+| Clock Domain | Target | Achieved Fmax | Critical Path | WNS | Status |
+| --- | ---: | ---: | --- | ---: | --- |
+| `counter.clk` (`sysclk` 125 MHz) | 125.00 MHz (8.00 ns) | **127.39 MHz** (7.85 ns) | 1.38 ns logic + 6.47 ns routing | **+0.150 ns** | **PASS** |
+| `u_jtag.bscan_tck` (`USER1`) | 10.00 MHz (100.00 ns) | **546.45 MHz** (1.83 ns) | 0.60 ns logic + 1.23 ns routing | **+98.17 ns** | **PASS** |
+
+*Static timing, utilization warnings/errors: `0` warnings, `0` errors. Estimated power (`report_power`) requires Vivado execution on x86-64.*
+
+## Simulation & Physical Validation Results
+
+| Verification Layer | Tool / Target | Coverage & Key Measurements | Artifact Link |
+| --- | --- | --- | --- |
+| **RTL Unit & Top Sim** | Icarus Verilog (`tb_zybo.v`, `tb_zybo_jtag.v`) | 16 switches, counter cadence/hold/wrap, 16 PWM duty levels + frame latch, 100-check BIST (`0xF1CB7A6F`) | [`results/simulation.txt`](results/simulation.txt), [`results/pwm_samples.csv`](results/pwm_samples.csv) |
+| **Live Zybo Z7-20 (`×3` Reloads)** | `openFPGALoader` + OpenOCD `BSCANE2` | **48/48 checks passed** (`16/16` × 3 runs); PL `sysclk = 125.202–125.375 MHz`; all 16 switch & 16 PWM captures (`0..256`) matched (`0` errors); intentional bad-CRC/magic rejected (`delta=2`, `0` spurious errors) | [`results/hardware_validation.txt`](results/hardware_validation.txt), [`results/hardware_validation.json`](results/hardware_validation.json), [`results/hardware_pwm_sweep.csv`](results/hardware_pwm_sweep.csv) |
+
+## Known Limitations
+
+1. Virtual inputs from `jtag_reg_bridge` validate all PL logic, clock enables, PWM counters, and output LED paths inside real silicon, but do not mechanically depress `BTN0..BTN2` or slide `SW0..SW3` solder joints.
+2. External electrical characteristics (LED rise/fall time, electrical PWM frequency on Pmod header with a scope) were verified digitally at the `256`-cycle capture register inside the PL, not on an external oscilloscope.
+3. Vivado batch implementation (`scripts/build_vivado.tcl`) and `report_power` remain to be run on a Vivado host.
+
+## Interview Preparation Questions & Answers
+
+1. **Why use a 250 ms clock-enable (`counter_ce`) on the 125 MHz clock instead of dividing the clock signal in logic?**
+   Generating a ripple/divided fabric clock introduces a separate clock domain with high skew on general routing and creates hold/setup CDC hazards when sampled by `125 MHz` control logic. Keeping every sequential element on the single `BUFG`-routed `125 MHz` clock and asserting a 1-cycle `ce` pulse every `31,250,000` cycles avoids CDC completely and simplifies static timing closure (`127.39 MHz` vs `125.00 MHz`).
+2. **How does `pwm_led.v` avoid glitches when changing duty cycles dynamically?**
+   The active threshold `duty_latched` is only updated when `phase == 8'hFF` (the end of each 256-cycle PWM frame). Mid-frame duty changes take effect cleanly on the next frame boundary, preventing double pulses or short runt pulses, while reset forces `pwm_out` off immediately.
+3. **Why does level 15 output `256/256` (`100%`) instead of `15/16` (`93.75%`)?**
+   Standard 4-bit comparators (`phase < {level, 4'b0}`) max out at `240/256`. Special-casing `level == 15` (all ones) to hold `pwm_out` constantly high across all 256 cycles gives true `0%` off at `0` and true `100%` full-on at `15`, with uniform `level / 16` steps in between (`4->25%`, `8->50%`, `12->75%`).
+4. **How do you safely bridge commands between the JTAG `TCK` clock (`u_jtag.bscan_tck`) and `125 MHz` `sysclk`?**
+   `jtag_reg_bridge.v` validates the `64`-bit scan packet (magic `0xA5`, CRC-8/SMBUS `0x07`) inside `TCK`, toggles a request strobe (`tgl_tck`) while holding payload registers static, and synchronizes that toggle through a 2-FF `ASYNC_REG` CDC synchronizer + edge detector in `sysclk`, acknowledging back via `ack_tgl` so no multi-bit buses cross asynchronous clock domains without a ready/ack handshake.

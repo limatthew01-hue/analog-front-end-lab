@@ -1,0 +1,241 @@
+{
+  "project": "zybo-z7",
+  "device": "xc7z020clg400-1",
+  "toolchain": "openXC7 (yosys + nextpnr-xilinx + prjxray) + openFPGALoader + OpenOCD",
+  "timestamp_utc": "2026-12-26T03:36:10.498205+00:00",
+  "all_passed": true,
+  "summary": {
+    "passed": 16,
+    "total": 16,
+    "measured_sysclk_mhz": 125.2024,
+    "bist_crc32": "0xF1CB7A6F"
+  },
+  "checks": [
+    {
+      "name": "fw_id",
+      "passed": true,
+      "expected": "0x5A594231",
+      "actual": "0x5A594231",
+      "unit": ""
+    },
+    {
+      "name": "fw_version",
+      "passed": true,
+      "expected": "0x00010000",
+      "actual": "0x00010000",
+      "unit": ""
+    },
+    {
+      "name": "tick_cycles_param",
+      "passed": true,
+      "expected": 31250000,
+      "actual": 31250000,
+      "unit": "cycles"
+    },
+    {
+      "name": "sysclk_frequency_mhz",
+      "passed": true,
+      "expected": "125.0 +/- 1.5",
+      "actual": 125.202,
+      "unit": "MHz"
+    },
+    {
+      "name": "scratchpad_rw",
+      "passed": true,
+      "expected": "0x12345678",
+      "actual": "0x12345678",
+      "unit": ""
+    },
+    {
+      "name": "reject_bad_crc",
+      "passed": true,
+      "expected": "crc_err=1",
+      "actual": "status=0x05",
+      "unit": ""
+    },
+    {
+      "name": "reject_bad_magic",
+      "passed": true,
+      "expected": "magic_err=1",
+      "actual": "status=0x03",
+      "unit": ""
+    },
+    {
+      "name": "scratch_protected_on_err",
+      "passed": true,
+      "expected": "0x12345678",
+      "actual": "0x12345678",
+      "unit": ""
+    },
+    {
+      "name": "crc_err_delta_on_neg_tests",
+      "passed": true,
+      "expected": "delta=2",
+      "actual": "delta=2",
+      "unit": ""
+    },
+    {
+      "name": "bist_powerup",
+      "passed": true,
+      "expected": "done=1,pass=1,fail=0,checks=100",
+      "actual": "done=1,pass=1,fail=0,checks=100",
+      "unit": ""
+    },
+    {
+      "name": "bist_powerup_crc32",
+      "passed": true,
+      "expected": "0xF1CB7A6F",
+      "actual": "0xF1CB7A6F",
+      "unit": ""
+    },
+    {
+      "name": "bist_retrigger",
+      "passed": true,
+      "expected": "status=0x0323,crc=0xF1CB7A6F",
+      "actual": "status=0x0323,crc=0xF1CB7A6F",
+      "unit": ""
+    },
+    {
+      "name": "virtual_switch_mirror_all16",
+      "passed": true,
+      "expected": "0 mismatches",
+      "actual": "0 mismatches",
+      "unit": ""
+    },
+    {
+      "name": "counter_reset_advance_hold",
+      "passed": true,
+      "expected": "rst=0,run>=2,held",
+      "actual": "rst=0,run=2,hold=2",
+      "unit": ""
+    },
+    {
+      "name": "hardware_pwm_all_16_levels",
+      "passed": true,
+      "expected": "0 mismatches",
+      "actual": "0 mismatches",
+      "unit": ""
+    },
+    {
+      "name": "zero_spurious_crc_errors",
+      "passed": true,
+      "expected": "spurious=0,cmd_delta>50",
+      "actual": "spurious=0,cmd_delta=168",
+      "unit": ""
+    }
+  ],
+  "pwm_sweep": [
+    {
+      "level": 0,
+      "expected_high_cycles": 0,
+      "measured_high_cycles": 0,
+      "pwm_frames": 3430,
+      "pass": true
+    },
+    {
+      "level": 1,
+      "expected_high_cycles": 16,
+      "measured_high_cycles": 16,
+      "pwm_frames": 7098,
+      "pass": true
+    },
+    {
+      "level": 2,
+      "expected_high_cycles": 32,
+      "measured_high_cycles": 32,
+      "pwm_frames": 10648,
+      "pass": true
+    },
+    {
+      "level": 3,
+      "expected_high_cycles": 48,
+      "measured_high_cycles": 48,
+      "pwm_frames": 14189,
+      "pass": true
+    },
+    {
+      "level": 4,
+      "expected_high_cycles": 64,
+      "measured_high_cycles": 64,
+      "pwm_frames": 17801,
+      "pass": true
+    },
+    {
+      "level": 5,
+      "expected_high_cycles": 80,
+      "measured_high_cycles": 80,
+      "pwm_frames": 21302,
+      "pass": true
+    },
+    {
+      "level": 6,
+      "expected_high_cycles": 96,
+      "measured_high_cycles": 96,
+      "pwm_frames": 24859,
+      "pass": true
+    },
+    {
+      "level": 7,
+      "expected_high_cycles": 112,
+      "measured_high_cycles": 112,
+      "pwm_frames": 28410,
+      "pass": true
+    },
+    {
+      "level": 8,
+      "expected_high_cycles": 128,
+      "measured_high_cycles": 128,
+      "pwm_frames": 31955,
+      "pass": true
+    },
+    {
+      "level": 9,
+      "expected_high_cycles": 144,
+      "measured_high_cycles": 144,
+      "pwm_frames": 35503,
+      "pass": true
+    },
+    {
+      "level": 10,
+      "expected_high_cycles": 160,
+      "measured_high_cycles": 160,
+      "pwm_frames": 39034,
+      "pass": true
+    },
+    {
+      "level": 11,
+      "expected_high_cycles": 176,
+      "measured_high_cycles": 176,
+      "pwm_frames": 42581,
+      "pass": true
+    },
+    {
+      "level": 12,
+      "expected_high_cycles": 192,
+      "measured_high_cycles": 192,
+      "pwm_frames": 46170,
+      "pass": true
+    },
+    {
+      "level": 13,
+      "expected_high_cycles": 208,
+      "measured_high_cycles": 208,
+      "pwm_frames": 49783,
+      "pass": true
+    },
+    {
+      "level": 14,
+      "expected_high_cycles": 224,
+      "measured_high_cycles": 224,
+      "pwm_frames": 53375,
+      "pass": true
+    },
+    {
+      "level": 15,
+      "expected_high_cycles": 256,
+      "measured_high_cycles": 256,
+      "pwm_frames": 56854,
+      "pass": true
+    }
+  ]
+}

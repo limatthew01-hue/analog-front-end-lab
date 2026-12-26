@@ -1,0 +1,136 @@
+Info: Device utilisation:
+Info: 	          SLICE_LUTX:    3662/  53200     6%
+Info: 	           SLICE_FFX:    1891/ 106400     1%
+Info: 	              CARRY4:     309/  13300     2%
+Info: 	               HARD0:       0/    992     0%
+Info: 	             DSP48E1:      12/    220     5%
+Info: 	                 PAD:      14/    125    11%
+Info: 	       IOB33M_OUTBUF:       0/     60     0%
+Info: 	       IOB33S_OUTBUF:       0/     61     0%
+Info: 	        IOB33_OUTBUF:       7/    125     5%
+Info: 	     IOB33M_INBUF_EN:       0/     60     0%
+Info: 	     IOB33S_INBUF_EN:       0/     61     0%
+Info: 	      IOB33_INBUF_EN:       7/    125     5%
+Info: 	IOB33M_TERM_OVERRIDE:       0/     60     0%
+Info: 	IOB33S_TERM_OVERRIDE:       0/     61     0%
+Info: 	 IOB33_TERM_OVERRIDE:       0/    125     0%
+Info: 	       PULL_OR_KEEP1:       0/    246     0%
+Info: 	            IDELAYE2:       0/    200     0%
+Info: 	        OLOGICE3_TFF:       0/    125     0%
+Info: 	      OLOGICE3_OUTFF:       0/    125     0%
+Info: 	       OLOGICE3_MISR:       0/    125     0%
+Info: 	           OSERDESE2:       0/    125     0%
+Info: 	        ILOGICE3_IFF:       0/    125     0%
+Info: 	ILOGICE3_ZHOLD_DELAY:       0/    125     0%
+Info: 	           ISERDESE2:       0/    125     0%
+Info: 	               BUFIO:       0/     16     0%
+Info: 	            BUFGCTRL:       2/     32     6%
+Info: 	                 PS7:       0/      1     0%
+Info: 	               BSCAN:       1/      4    25%
+Info: 	            DCIRESET:       0/      1     0%
+
+--- Post-Route Static Timing Analysis ---
+
+Info: Critical path report for clock 'u_jtag.bscan_tck' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$12274.Q
+Info:    routing  1.18  1.53 Net u_jtag.dr_shift[12] (152,43) -> (153,48)
+Info:                          Sink $auto$xilinx_dffopt.cc:341:execute$112269.A5
+Info:                          Defined in:
+Info:                               /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/repos/analog-front-end-lab/projects/zybo-motor-controller/rtl/jtag_reg_bridge.v:103.16-103.24
+Info:      logic  0.12  1.66 Source $auto$xilinx_dffopt.cc:341:execute$112269.O6
+Info:    routing  0.02  1.68 Net $auto$xilinx_dffopt.cc:347:execute$112270 (153,48) -> (153,48)
+Info:                          Sink $auto$ff.cc:337:slice$12273.D
+Info:      setup  0.10  1.78 Source $auto$ff.cc:337:slice$12273.D
+Info: 0.57 ns logic, 1.21 ns routing
+
+Info: Critical path report for clock 'core.clk' (posedge -> posedge):
+Info:       type curr  total name
+Info:   clk-to-q  0.35  0.35 Source $auto$ff.cc:337:slice$13235.Q
+Info:    routing  0.51  0.86 Net core.watchdog_count[0] (162,53) -> (162,53)
+Info:                          Sink $abc$109757$lut$not$aiger109756$1694.A1
+Info:                          Defined in:
+Info:                               /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/repos/analog-front-end-lab/projects/zybo-motor-controller/rtl/motor_core.v:31.35-31.49
+Info:      logic  0.12  0.99 Source $abc$109757$lut$not$aiger109756$1694.O6
+Info:    routing  0.00  0.99 Net $abc$109757$aiger$o9868 (162,53) -> (162,53)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[0].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.S0
+Info:      logic  0.52  1.50 Source $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[0].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.O2
+Info:    routing  0.58  2.09 Net $techmap111707$abc$109757$lut$not$aiger109756$3462.A (162,53) -> (163,60)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[0].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CYINIT
+Info:                          Defined in:
+Info:                               /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.60  2.68 Source $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[0].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CO3
+Info:    routing  0.02  2.70 Net $abc$109757$aiger$i3470 (163,60) -> (163,59)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[1].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CIN
+Info:      logic  0.12  2.82 Source $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[1].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CO3
+Info:    routing  0.02  2.84 Net $abc$109757$aiger$i3478 (163,59) -> (163,58)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[2].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CIN
+Info:      logic  0.12  2.95 Source $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[2].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CO3
+Info:    routing  0.02  2.97 Net $abc$109757$aiger$i3486 (163,58) -> (163,57)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[3].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CIN
+Info:      logic  0.12  3.09 Source $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[3].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CO3
+Info:    routing  0.02  3.11 Net $abc$109757$aiger$i3494 (163,57) -> (163,56)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[4].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CIN
+Info:      logic  0.12  3.23 Source $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[4].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CO3
+Info:    routing  0.02  3.25 Net $abc$109757$aiger$i3502 (163,56) -> (163,55)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[5].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CIN
+Info:      logic  0.12  3.37 Source $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[5].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CO3
+Info:    routing  0.02  3.38 Net $abc$109757$aiger$i3510 (163,55) -> (163,54)
+Info:                          Sink $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[6].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.CIN
+Info:      logic  0.24  3.62 Source $auto$alumacc.cc:578:replace_alu$9675.genblk1.slice[6].genblk1.carry4$split$muxcy2$PACKED_CARRY4$.O2
+Info:    routing  1.10  4.72 Net $techmap110898$abc$109757$lut$aiger$o1671.A[2] (163,54) -> (163,54)
+Info:                          Sink $abc$109757$lut$aiger$o1671.A3
+Info:                          Defined in:
+Info:                               /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.12  4.85 Source $abc$109757$lut$aiger$o1671.O6
+Info:    routing  0.91  5.76 Net $abc$109757$aiger$o1671 (163,54) -> (163,42)
+Info:                          Sink $abc$109757$aiger$o1671$LUT$$flatten\core.$/Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/repos/analog-front-end-lab/projects/zybo-motor-controller/rtl/motor_core.v:103$ge$2763.genblk1.slice[1].genblk1.carry4$split$muxcy0$PACKED_CARRY4$$S[1].A1
+Info:      logic  0.12  5.89 Source $abc$109757$aiger$o1671$LUT$$flatten\core.$/Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/repos/analog-front-end-lab/projects/zybo-motor-controller/rtl/motor_core.v:103$ge$2763.genblk1.slice[1].genblk1.carry4$split$muxcy0$PACKED_CARRY4$$S[1].O6
+Info:    routing  0.00  5.89 Net $abc$109757$aiger$o1671$legal$$flatten\core.$/Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/repos/analog-front-end-lab/projects/zybo-motor-controller/rtl/motor_core.v:103$ge$2763.genblk1.slice[1].genblk1.carry4$split$muxcy0$PACKED_CARRY4$$S[1] (163,42) -> (163,42)
+Info:                          Sink $flatten\core.$/Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/repos/analog-front-end-lab/projects/zybo-motor-controller/rtl/motor_core.v:103$ge$2763.genblk1.slice[1].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.S1
+Info:      logic  0.56  6.44 Source $flatten\core.$/Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/repos/analog-front-end-lab/projects/zybo-motor-controller/rtl/motor_core.v:103$ge$2763.genblk1.slice[1].genblk1.carry4$split$muxcy0$PACKED_CARRY4$.O2
+Info:    routing  0.62  7.06 Net $techmap111938$auto$abc_ops_reintegrate.cc:772:reintegrate$109936.A[1] (163,42) -> (163,50)
+Info:                          Sink $auto$abc_ops_reintegrate.cc:772:reintegrate$109936.A4
+Info:                          Defined in:
+Info:                               /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/../share/yosys/xilinx/lut_map.v:30.21-30.22
+Info:      logic  0.15  7.21 Source $auto$abc_ops_reintegrate.cc:772:reintegrate$109936.O5
+Info:    routing  0.56  7.76 Net $abc$109757$aiger$o5279 (163,50) -> (163,50)
+Info:                          Sink $auto$ff.cc:337:slice$13193.CE
+Info:      setup  0.10  7.86 Source $auto$ff.cc:337:slice$13193.CE
+Info: 3.47 ns logic, 4.39 ns routing
+
+Info: Max frequency for clock 'u_jtag.bscan_tck': 561.80 MHz (PASS at 10.00 MHz)
+Info: Max frequency for clock         'core.clk': 127.16 MHz (PASS at 125.00 MHz)
+
+Info: Slack histogram:
+Info:  legend: times are in ps
+Info:          * represents 44 endpoint(s)
+Info:          + represents [1,44) endpoint(s)
+Info: [   136,   5076) |************************************************************ 
+Info: [  5076,  10016) |*****************************************+
+Info: [ 10016,  14956) | 
+Info: [ 14956,  19896) | 
+Info: [ 19896,  24836) | 
+Info: [ 24836,  29776) | 
+Info: [ 29776,  34716) | 
+Info: [ 34716,  39656) | 
+Info: [ 39656,  44596) | 
+Info: [ 44596,  49536) | 
+Info: [ 49536,  54476) | 
+Info: [ 54476,  59416) | 
+Info: [ 59416,  64356) | 
+Info: [ 64356,  69296) | 
+Info: [ 69296,  74236) | 
+Info: [ 74236,  79176) | 
+Info: [ 79176,  84116) | 
+Info: [ 84116,  89056) | 
+Info: [ 89056,  93996) | 
+Info: [ 93996,  98936) |*+
+Info: Running post-routing legalisation...
+Info:     6400 permuted LUT inputs re-bound to the identity pip of their physical pin (0 without one, 0 sharing one, 0 held by another net)
+Info: Timing after re-mapping permuted LUT inputs:
+
+Info: Max frequency for clock 'u_jtag.bscan_tck': 561.80 MHz (PASS at 10.00 MHz)
+Info: Max frequency for clock         'core.clk': 127.16 MHz (PASS at 125.00 MHz)
+
+Info: Program finished normally.

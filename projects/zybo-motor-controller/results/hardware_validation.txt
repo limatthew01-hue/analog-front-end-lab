@@ -1,0 +1,20 @@
+Project:   zybo-motor-controller (xc7z020clg400-1)
+Toolchain: openXC7 (yosys + nextpnr-xilinx + prjxray) + openFPGALoader + OpenOCD
+Bitstream: motor_top.bit (sha256=7797a6a71577303d51f4b098e1e9f1faabf4106814203f7831b63196eec990e4)
+Timestamp: 2026-12-26T03:36:17.914382+00:00
+Program:   5.841s (openFPGALoader -b zybo_z7_20)
+
+[PASS] fw_id: expected=0x5A4D5452 actual=0x5A4D5452
+[PASS] fw_version: expected=0x00010000 actual=0x00010000
+[PASS] sysclk_frequency_mhz: expected=125.0 +/- 1.5 actual=125.204 MHz
+[PASS] hil_track_300rpm: expected=3000 +/- 100 (rpm_x10) actual=2919.0
+[PASS] hil_load_rejection_90rpm: expected=rpm~3000 & duty raised actual=rpm_x10=2950.2,duty 410.4->472.0
+[PASS] pwm_monitor_matches_duty: expected=2956 +/- 15 actual=2956 cycles/6250
+[PASS] uart_telemetry_packets: expected=good_delta>=20,bad=0,crc_ok=True,target=300 actual=good_delta=45,bad=0,crc_ok=True,target=300,rpm_x10=2948
+[PASS] fault_driver_latches_and_coasts: expected=mask=0x01,duty=0,latched,cleared=0 actual=faults=0x01,duty=0,latched=0x01,cleared=0x00
+[PASS] fault_encoder_illegal_transition: expected=mask=0x08,duty=0,latched,cleared=0 actual=faults=0x08,duty=0,latched=0x08,cleared=0x00
+[PASS] fault_stall_timeout: expected=mask=0x04,duty=0,latched,cleared=0 actual=faults=0x04,duty=0,latched=0x04,cleared=0x00
+[PASS] safe_stop_on_exit: expected=duty=0 actual=duty=0
+
+SUMMARY: 11/11 hardware checks passed (sysclk=125.2039 MHz)
+NOTE: Closed-loop response measured on physical FPGA fabric using on-chip HIL plant + real UART/PI/PWM/quadrature RTL; no external Pololu motor/DRV8833 attached.

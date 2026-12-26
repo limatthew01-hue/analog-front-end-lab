@@ -1,0 +1,24 @@
+Project:   zybo-z7 (xc7z020clg400-1)
+Toolchain: openXC7 (yosys + nextpnr-xilinx + prjxray) + openFPGALoader + OpenOCD
+Bitstream: zybo_demo.bit (sha256=2897def3da082b4e0df59da7b93be088f02d21f3745e20389d00186b7b087902)
+Timestamp: 2026-12-26T03:36:10.498205+00:00
+Program:   5.819s (openFPGALoader -b zybo_z7_20)
+
+[PASS] fw_id: expected=0x5A594231 actual=0x5A594231
+[PASS] fw_version: expected=0x00010000 actual=0x00010000
+[PASS] tick_cycles_param: expected=31250000 actual=31250000 cycles
+[PASS] sysclk_frequency_mhz: expected=125.0 +/- 1.5 actual=125.202 MHz
+[PASS] scratchpad_rw: expected=0x12345678 actual=0x12345678
+[PASS] reject_bad_crc: expected=crc_err=1 actual=status=0x05
+[PASS] reject_bad_magic: expected=magic_err=1 actual=status=0x03
+[PASS] scratch_protected_on_err: expected=0x12345678 actual=0x12345678
+[PASS] crc_err_delta_on_neg_tests: expected=delta=2 actual=delta=2
+[PASS] bist_powerup: expected=done=1,pass=1,fail=0,checks=100 actual=done=1,pass=1,fail=0,checks=100
+[PASS] bist_powerup_crc32: expected=0xF1CB7A6F actual=0xF1CB7A6F
+[PASS] bist_retrigger: expected=status=0x0323,crc=0xF1CB7A6F actual=status=0x0323,crc=0xF1CB7A6F
+[PASS] virtual_switch_mirror_all16: expected=0 mismatches actual=0 mismatches
+[PASS] counter_reset_advance_hold: expected=rst=0,run>=2,held actual=rst=0,run=2,hold=2
+[PASS] hardware_pwm_all_16_levels: expected=0 mismatches actual=0 mismatches
+[PASS] zero_spurious_crc_errors: expected=spurious=0,cmd_delta>50 actual=spurious=0,cmd_delta=168
+
+SUMMARY: 16/16 hardware checks passed (sysclk=125.2024 MHz)

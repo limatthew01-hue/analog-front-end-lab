@@ -1,4 +1,4 @@
-$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python -m unittest discover -s tests -v
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-arm64/bin/python -m unittest discover -s tests -v
 test_anti_windup_bounds_and_recovery (test_motor.ControllerTests.test_anti_windup_bounds_and_recovery) ... ok
 test_closed_loop_tracks_and_rejects_load (test_motor.ControllerTests.test_closed_loop_tracks_and_rejects_load) ... ok
 test_disabled_and_zero_clear_integrator (test_motor.ControllerTests.test_disabled_and_zero_clear_integrator) ... ok
@@ -24,52 +24,60 @@ Ran 19 tests in 0.004s
 
 OK
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/iverilog -B /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/lib/x86_64-linux-gnu/ivl -g2012 -Wall -s motor_top -o build/motor_top.vvp rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/iverilog -g2012 -Wall -s motor_top -s tb_jtag_drv -o build/motor_top.vvp rtl/hil_motor_plant.v rtl/jtag_reg_bridge.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v sim/sim_bscane2.v
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/iverilog -B /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/lib/x86_64-linux-gnu/ivl -g2012 -Wall -s tb_pwm -o build/tb_pwm.vvp sim/tb_pwm.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/iverilog -g2012 -Wall -s tb_pwm -s tb_jtag_drv -o build/tb_pwm.vvp sim/tb_pwm.v rtl/hil_motor_plant.v rtl/jtag_reg_bridge.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v sim/sim_bscane2.v
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/vvp build/tb_pwm.vvp
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/vvp build/tb_pwm.vvp
 PASS pwm: all 1001 duties, period 1000, frame latch, immediate inhibit
 sim/tb_pwm.v:29: $finish called at 10021051000 (1ps)
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/iverilog -B /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/lib/x86_64-linux-gnu/ivl -g2012 -Wall -s tb_quadrature -o build/tb_quadrature.vvp sim/tb_quadrature.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/iverilog -g2012 -Wall -s tb_quadrature -s tb_jtag_drv -o build/tb_quadrature.vvp sim/tb_quadrature.v rtl/hil_motor_plant.v rtl/jtag_reg_bridge.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v sim/sim_bscane2.v
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/vvp build/tb_quadrature.vvp
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/vvp build/tb_quadrature.vvp
 PASS quadrature: startup, both directions, invalid transitions, saturation
 sim/tb_quadrature.v:27: $finish called at 47660000 (1ps)
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/iverilog -B /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/lib/x86_64-linux-gnu/ivl -g2012 -Wall -s tb_pi -o build/tb_pi.vvp sim/tb_pi.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/iverilog -g2012 -Wall -s tb_pi -s tb_jtag_drv -o build/tb_pi.vvp sim/tb_pi.v rtl/hil_motor_plant.v rtl/jtag_reg_bridge.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v sim/sim_bscane2.v
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/vvp build/tb_pi.vvp
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/vvp build/tb_pi.vvp
 PASS pi: 541 fixed-point vectors including saturation and stop
 sim/tb_pi.v:24: $finish called at 5440000 (1ps)
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/iverilog -B /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/lib/x86_64-linux-gnu/ivl -g2012 -Wall -s tb_core -o build/tb_core.vvp sim/tb_core.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/iverilog -g2012 -Wall -s tb_core -s tb_jtag_drv -o build/tb_core.vvp sim/tb_core.v rtl/hil_motor_plant.v rtl/jtag_reg_bridge.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v sim/sim_bscane2.v
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/vvp build/tb_core.vvp
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/vvp build/tb_core.vvp
 PASS core: arm, coast, driver latch, clear, watchdog, stall, encoder faults, bounds
 sim/tb_core.v:70: $finish called at 435440000 (1ps)
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/iverilog -B /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/lib/x86_64-linux-gnu/ivl -g2012 -Wall -s tb_serial -o build/tb_serial.vvp sim/tb_serial.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/iverilog -g2012 -Wall -s tb_serial -s tb_jtag_drv -o build/tb_serial.vvp sim/tb_serial.v rtl/hil_motor_plant.v rtl/jtag_reg_bridge.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v sim/sim_bscane2.v
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/vvp build/tb_serial.vvp
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/vvp build/tb_serial.vvp
 PASS serial: CRC, bounds, flags, truncation, UART framing, telemetry snapshot
 sim/tb_serial.v:81: $finish called at 331700000 (1ps)
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/iverilog -B /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/lib/x86_64-linux-gnu/ivl -g2012 -Wall -s tb_top -o build/tb_top.vvp sim/tb_top.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/iverilog -g2012 -Wall -s tb_top -s tb_jtag_drv -o build/tb_top.vvp sim/tb_top.v rtl/hil_motor_plant.v rtl/jtag_reg_bridge.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v sim/sim_bscane2.v
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/vvp build/tb_top.vvp
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/vvp build/tb_top.vvp
 PASS top: UART-to-PWM integration, synchronized arm/fault, stop, clear, reset
 sim/tb_top.v:50: $finish called at 122060000 (1ps)
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/iverilog -B /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/lib/x86_64-linux-gnu/ivl -g2012 -Wall -s tb_closed_loop -o build/tb_closed_loop.vvp sim/tb_closed_loop.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/iverilog -g2012 -Wall -s tb_closed_loop -s tb_jtag_drv -o build/tb_closed_loop.vvp sim/tb_closed_loop.v rtl/hil_motor_plant.v rtl/jtag_reg_bridge.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v sim/sim_bscane2.v
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/vvp build/tb_closed_loop.vvp
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/vvp build/tb_closed_loop.vvp
 PASS closed loop: switched-PWM plant, encoder feedback, load change, stop
 sim/tb_closed_loop.v:43: $finish called at 5000050000000 (1ps)
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/iverilog -B /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/lib/x86_64-linux-gnu/ivl -g2012 -Wall -s tb_pwm -Ptb_pwm.PERIOD=6250 -o build/tb_pwm_production.vvp sim/tb_pwm.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/iverilog -g2012 -Wall -s tb_hil_jtag -s tb_jtag_drv -o build/tb_hil_jtag.vvp sim/tb_hil_jtag.v rtl/hil_motor_plant.v rtl/jtag_reg_bridge.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v sim/sim_bscane2.v
 
-$ /workspace/scratch/2256469150c4/tmp/iverilog-runtime/usr/bin/vvp build/tb_pwm_production.vvp
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/vvp build/tb_hil_jtag.vvp
+HIL closed-loop: meas_rpm_x10=2971 duty=416 status=0x0f faults=0 uart_good=27 uart_bad=0
+HIL post-load: meas_rpm_x10=2992 duty=477 faults=0
+PASS tb_hil_jtag: JTAG command -> CRC-8 UART -> PI/PWM -> HIL plant -> quadrature -> UART RX
+sim/tb_hil_jtag.v:146: $finish called at 2823397500000 (1ps)
+
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/iverilog -g2012 -Wall -s tb_pwm -s tb_jtag_drv -Ptb_pwm.PERIOD=6250 -o build/tb_pwm_production.vvp sim/tb_pwm.v rtl/hil_motor_plant.v rtl/jtag_reg_bridge.v rtl/motor_core.v rtl/motor_top.v rtl/pi_controller.v rtl/pwm.v rtl/quadrature.v rtl/serial_link.v rtl/uart.v sim/sim_bscane2.v
+
+$ /Users/matthewli/.gemini/antigravity/scratch/zybo-z7-hardware-lab/.env-x64/bin/vvp build/tb_pwm_production.vvp
 PASS pwm: all 1001 duties, period 6250, frame latch, immediate inhibit
 sim/tb_pwm.v:29: $finish called at 62573551000 (1ps)

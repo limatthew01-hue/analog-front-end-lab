@@ -26,3 +26,7 @@ set_false_path -from [get_ports {encoder_a encoder_b}] -to [get_pins -hier -filt
 set_false_path -from [get_ports uart_rx_pin] -to [get_pins -hier -filter {NAME =~ *rx_meta_reg*/D}]
 # External devices are asynchronous; their output delays are not clock-relative.
 set_false_path -to [get_ports {motor_in1 motor_in2 uart_tx_pin led[*]}]
+
+# Constrain BSCANE2 JTAG TCK asynchronously relative to 125 MHz sysclk.
+create_clock -name jtag_tck -period 100.000 [get_nets u_jtag/bscan_tck]
+set_clock_groups -asynchronous -group [get_clocks sysclk] -group [get_clocks jtag_tck]
